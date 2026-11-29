@@ -44,30 +44,30 @@ if kind=="cube":
  name=f"{n}x{n}x{n} Cube";xml=m["generate_pcube_xml"](n,None)
 elif kind=="cuboid":
  m=load_module("cuboid.py","webcube_cuboid");dims=m["parse"](spec)
- if max(dims)>25:raise ValueError("Cuboid dimensions must be 25 or less.")
+
  name,xml=m["make_xml"](dims);figures["Figures/Cuboid.xml"]=m["figure_xml"]()
 elif kind=="cylinder":
  m=load_module("cylinder.py","webcube_cylinder");g,layers=m["parse"](spec)
- if max(g,layers)>20:raise ValueError("Cylinder dimensions must be 20 or less.")
+
  name,xml=m["make_xml"](g,layers);figures["Figures/Cylinder.xml"]=m["figure_xml"]()
 elif kind=="sphere":
  m=load_module("sphere.py","webcube_sphere");dims=m["parse"](spec)
- if max(dims)>12:raise ValueError("Sphere dimensions are limited to 12 for browser performance.")
+
  detail=int(m["DETAIL"]);figpath=f"Figures\\Sphere mesh {detail}.xml"
  name,xml=m["make_xml"](dims,figpath);figures[figpath.replace("\\","/")]=m["figure_xml"](detail)
 elif kind=="mirror":
  m=load_module("mirror.py","webcube_mirror");n=int(spec)
- if n<2 or n>20:raise ValueError("Mirror size must be from 2 to 20.")
+ if n<2:raise ValueError("Mirror size must be at least 2.")
  m["generate_mirror_xml"](n,0.5);name=f"Mirror Cube {n}x{n}x{n}"
  xml=open(f"Mirror_{n}x{n}x{n}.xml",encoding="utf-8").read()
 elif kind=="pyraminx":
  m=load_module("pyraminx.py","webcube_pyraminx");n=int(spec)
- if n<2 or n>20:raise ValueError("Pyraminx layers must be from 2 to 20.")
+ if n<2:raise ValueError("Pyraminx layers must be at least 2.")
  cuts=m["format_distances"](m["calc_even_cuts"](layers=n,start=0.1,end=0.58))
  xml=m["build_pyraminx_xml"](layers=n,distances_str=cuts,w=0.5);name=f"Pyraminx {n}x{n}"
 elif kind=="minx":
  m=load_module("minx.py","webcube_minx");n=int(spec)
- if n<2 or n>15:raise ValueError("Dodecahedral layers must be from 2 to 15.")
+ if n<2:raise ValueError("Dodecahedral layers must be at least 2.")
  name,xml,_=m["make_xml"](n)
  # Use the exact reference figure from the library repository. The
  # puzzle XML produced by minx.py points to this filename.
