@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pCubes Guide – How to Use the Twisty Puzzle Simulator, Timers and Generator</title>
+<meta name="description" content="A practical guide to pCubes, a free browser twisty-puzzle simulator: turning layers, scrambling, the puzzle library, the puzzle generator, timer modes, keyboard shortcuts and loading your own puzzle XML files.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1520;color:#dce6f2;font:17px/1.7 system-ui,Segoe UI,Arial,sans-serif}
+header{background:#111d2d;border-bottom:1px solid #223650;padding:14px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header a.brand{color:#fff;font-weight:700;text-decoration:none;font-size:18px}.open{background:#4aa3ff;color:#06182b;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700}
+main{max-width:780px;margin:0 auto;padding:28px 20px 60px}h1{font-size:33px;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:2em;color:#8cc8ff;font-size:24px}
+p,li{color:#c7d6e6}a{color:#7cc0ff}.lead{font-size:19px;color:#e6eef8}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #223650;padding:8px 10px;text-align:left;vertical-align:top}th{background:#111d2d}
+code{background:#16263a;padding:1px 6px;border-radius:4px}.ad{margin:34px 0;min-height:110px;text-align:center}.ad small{display:block;color:#6d839a;font-size:11px;margin-bottom:4px}footer{border-top:1px solid #223650;padding:22px 20px;text-align:center;color:#7a8ea4;font-size:14px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3425065480295617" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><a class="brand" href="guide.html">pCubes · Pascal Web Port</a><a class="open" href="./">Open the puzzle</a></header>
+<main>
+<h1>pCubes Guide: How to Use the Browser Twisty-Puzzle Simulator</h1>
+<p class="lead">pCubes is a free twisty-puzzle simulator that runs entirely in your browser. A puzzle engine written in Pascal and compiled to JavaScript handles the geometry and the moves, and an HTML canvas draws the result. It starts with a 2×2×2 Rubik's cube, and from there you can scramble it, time yourself, browse a library of other puzzles, generate new ones, or load your own definition files. This guide walks through each part of the interface so you can find what you need quickly.</p>
+
+<h2>Turning a puzzle</h2>
+<p>There are two ways to move the puzzle. The direct way is to <b>left-drag a visible face</b>: grab a sticker and drag it in the direction you want that layer to turn. The precise way uses the controls on the left. Choose a <b>Turn axis</b> from the first drop-down, choose which <b>Layer</b> along that axis you want, and press <b>Turn −90°</b>, <b>Turn +90°</b>, <b>Turn −180°</b> or <b>Turn +180°</b>. The 180° buttons are handy on puzzles where a half turn is a single move.</p>
+<p>To look around the puzzle, <b>right-drag</b> to rotate the camera and use the <b>scroll wheel</b> to zoom. If you lose your bearings, <b>Reset camera</b> returns to the default view without changing the puzzle state.</p>
+
+<h2>Scramble, undo, redo and reset</h2>
+<p><b>Scramble</b> applies a random sequence of moves so you have something to solve. <b>Undo</b> and <b>Redo</b> step backwards and forwards through your move history, which is useful when you want to test an idea and take it back. <b>Reset</b> returns the puzzle to its solved state. The status line at the bottom of the control panel shows the loaded puzzle, how many parts and axes it has, and the current undo and redo counts.</p>
+
+<div class="ad"><small>Advertisement</small>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3425065480295617" data-ad-slot="3070476223" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+
+<h2>Keyboard shortcuts</h2>
+<p>Once you are comfortable with the buttons, the keyboard is faster. These are the defaults:</p>
+<table>
+<tr><th>Key</th><th>Action</th></tr>
+<tr><td><code>Q</code> / <code>E</code></td><td>Turn the selected layer −90° / +90°</td></tr>
+<tr><td><code>↑</code> / <code>↓</code></td><td>Select the previous / next layer</td></tr>
+<tr><td><code>←</code> / <code>→</code></td><td>Select the previous / next axis</td></tr>
+<tr><td><code>S</code></td><td>Scramble</td></tr>
+<tr><td><code>Ctrl</code> + <code>Z</code> / <code>Ctrl</code> + <code>Y</code></td><td>Undo / redo</td></tr>
+<tr><td><code>V</code></td><td>Reset the camera</td></tr>
+<tr><td><code>Space</code></td><td>Timer controls in the two timer modes</td></tr>
+</table>
+<p>If the defaults clash with your habits, press <b>Edit keybinds</b>, select the action you want to change, press the new key, and save. <b>Restore defaults</b> brings the original layout back.</p>
+
+<h2>Play modes and the timer</h2>
+<p>The <b>Play mode</b> menu has three options. <b>Free play</b> has no timer and is the right choice for exploring. <b>Cube timer</b> starts counting on your first move, so you can scramble, inspect the puzzle, and have the clock begin the moment you start turning. <b>Singular timer</b> works like a speedcubing stopwatch: hold <code>Space</code> until the display turns green, release to start, and press <code>Space</code> again to stop. Holding for about half a second before the green signal prevents accidental starts.</p>
+
+<h2>The puzzle library</h2>
+<p><b>Open library</b> shows the built-in collection, grouped into families such as standard cubes, cuboids, cylinders, spheres, Pyraminx-style puzzles, Megaminx-style puzzles and mirror cubes. Pick an entry and it loads straight into the viewer, replacing the current puzzle. The family list is a quick way to try shapes you may not own physically, and a good way to see how the same layer-turn idea changes when the geometry changes.</p>
+
+<h2>Generating your own puzzles</h2>
+<p><b>Generate puzzle</b> opens the generator, which builds a new puzzle from the parameters you enter and loads it immediately. Generators you create are saved in the dialog so you can reuse them later. It is useful for exploring sizes that are not in the library, such as larger cubes or unusual cuboid dimensions. Very large puzzles have many more pieces to draw and to track, so a slower computer will feel them first.</p>
+
+<h2>Loading your own files</h2>
+<p>pCubes can read puzzle definitions in XML. <b>Load puzzle XML</b> loads a single puzzle file from your computer. <b>Add figure XML files</b> and <b>Scan figure folder</b> let you bring in extra figure definitions that puzzles can reference, either by choosing several files or by pointing at a whole folder. Your files are read locally by the browser; loading them does not upload anything.</p>
+
+<div class="ad"><small>Advertisement</small>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3425065480295617" data-ad-slot="3070476223" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+
+<h2>Tips for getting started</h2>
+<ol>
+<li><b>Begin with the 2×2×2.</b> It has only a few moves, so you can see exactly what each turn does before you tackle bigger puzzles.</li>
+<li><b>Use undo freely.</b> Taking a move back costs nothing, so experiment.</li>
+<li><b>Choose a timer mode only when you want one.</b> Free play is calmer while you are learning.</li>
+<li><b>Set up the keyboard before you start timing.</b> Remapping keys mid-solve is the quickest way to ruin a run.</li>
+<li><b>Try the library when you want variety.</b> A new shape often teaches more than another scramble of the same one.</li>
+</ol>
+
+<h2>Frequently asked questions</h2>
+<p><b>Is pCubes free?</b> Yes. It runs in the browser and needs no account or installation.</p>
+<p><b>Is my progress saved?</b> The app keeps your last puzzle, saved generators and keybinds in your browser's own storage, so they stay on your device. Clearing site data removes them.</p>
+<p><b>Why does the page say "Loading compiled Pascal module"?</b> The puzzle engine is a compiled module that loads first. The controls enable themselves when it is ready, which normally takes a moment.</p>
+<p><b>Which browsers work?</b> A current version of Chrome, Edge, Firefox or Safari should work. Folder scanning relies on the browser's directory-picker support.</p>
+
+<h2>About ads and privacy</h2>
+<p>This guide page shows advertisements served by Google AdSense, which may use cookies to show ads based on your visits to this and other sites. You can manage personalised advertising in Google's <a href="https://adssettings.google.com" rel="noopener">Ads Settings</a> and read how Google uses data in its <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">partner-site policy</a>. The puzzle itself does not show ads.</p>
+<p><a class="open" href="./">Open the puzzle</a></p>
+</main>
+<footer>pCubes · Pascal Web Port · A free browser puzzle simulator</footer>
+<script>
+document.querySelectorAll('ins.adsbygoogle').forEach(function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){console.warn('ad slot unavailable',e)}});
+</script>
+</body>
+</html>

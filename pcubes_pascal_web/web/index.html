@@ -6,11 +6,9 @@
   <meta name="description" content="Browser port of pCubes with the Pascal puzzle engine and built-in puzzle library.">
   <title>pCubes — Pascal Web Port</title>
   <link rel="stylesheet" href="style.css">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3425065480295617"
-     crossorigin="anonymous"></script>
 </head>
 <body>
-  <header><h1>pCubes <span class="muted">/ Pascal Web Port</span></h1><small>Pascal engine · HTML interface · Canvas renderer</small></header>
+  <header><h1>pCubes <span class="muted">/ Pascal Web Port</span></h1><small>Pascal engine · HTML interface · Canvas renderer · <a href="guide.html">How to use pCubes</a></small></header>
   <main>
     <aside>
       <b>Puzzle controls</b>
@@ -48,7 +46,7 @@
       </details>
       <p id="engine-status" role="status" aria-live="polite">Loading compiled Pascal module…</p>
       <p id="model-info" class="muted">Waiting for Pascal API…</p>
-      <details id="preflight-panel"><summary>Startup self-test</summary><pre id="preflight-results" aria-live="polite">Tests have not run yet.</pre><div class="ad-self-test"><button id="ad-self-test" type="button">Run AdSense self-test</button><pre id="ad-self-test-results" aria-live="polite">Ad test has not run yet.</pre><small>Runs a real ad request. Do not click your own ads.</small></div></details>
+      <details id="preflight-panel"><summary>Startup self-test</summary><pre id="preflight-results" aria-live="polite">Tests have not run yet.</pre></details>
     </aside>
     <section class="stage" aria-label="Puzzle viewport"><canvas id="puzzle-canvas" aria-label="3D puzzle rendering area"></canvas></section>
   </main>
@@ -81,7 +79,6 @@
     <p class="muted">Your .py file must define <code>generate(spec)</code> and return puzzle XML (as a string or a dictionary with <code>name</code> and <code>xml</code>). The puzzle XML should reference <code>Figures\\figure.xml</code>. The paired figure.xml supplies the geometry. Only run Python files you wrote or trust.</p>
   </dialog>
   <!-- Create the ad slot only when the container is visible and measurable. -->
-  <section id="adsense-container" hidden aria-label="Advertisement"></section>
   <footer>Pascal puzzle model · JavaScript Canvas renderer · browser interface</footer>
   <script src="rtl.js"></script><script src="pcubes_web.js"></script><script type="module" src="app.js"></script>
 </body>

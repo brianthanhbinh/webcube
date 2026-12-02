@@ -887,6 +887,7 @@ import { loadRemoteLibraryIndex, fetchRemotePuzzle } from "./remote-library.js";
   // Ad frequency is tracked independently for library loads and generated puzzles.
   const adCounterKey = "pcubes-ads-frequency-v1";
   function maybeShowAd(source) {
+    return; // Ads live on guide.html (content page), not on the puzzle screen.
     if (previewMode || !["library", "generate"].includes(source)) return;
     const interval = source === "library" ? 5 : 3;
     let counters = { library: 0, generate: 0 };
